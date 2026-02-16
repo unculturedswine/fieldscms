@@ -28,47 +28,26 @@ port: 4444
     console.log('Created fields.config.yaml');
   }
 
-  mkdirSync('content/blog', { recursive: true });
+  mkdirSync('content', { recursive: true });
   mkdirSync('public/media', { recursive: true });
 
-  if (!existsSync('content/blog/schema.yaml')) {
-    writeFileSync('content/blog/schema.yaml', `name: Blog Post
-slug: blog
-icon: pencil
-sortable: true
-fields:
-  - name: title
-    type: text
-    label: Post Title
-    required: true
+  console.log('Fields project initialized! Run "fields dev" to start editing.');
+} else if (command === 'clean-slate') {
+  const { rmSync, mkdirSync } = await import('fs');
 
-  - name: slug
-    type: slug
-    from: title
-
-  - name: publish_date
-    type: date
-    label: Publish Date
-    default: today
-
-  - name: featured_image
-    type: image
-    label: Featured Image
-
-  - name: excerpt
-    type: textarea
-    label: Excerpt
-    max: 200
-
-  - name: featured
-    type: toggle
-    label: Featured Post
-    default: false
-`);
-    console.log('Created content/blog/schema.yaml');
+  if (existsSync('content')) {
+    rmSync('content', { recursive: true, force: true });
+    console.log('Deleted content/');
+  }
+  if (existsSync('public/media')) {
+    rmSync('public/media', { recursive: true, force: true });
+    console.log('Deleted public/media/');
   }
 
-  console.log('Fields project initialized! Run "fields dev" to start editing.');
+  mkdirSync('content', { recursive: true });
+  mkdirSync('public/media', { recursive: true });
+
+  console.log('Clean slate! Run "fields dev" to start fresh with the setup wizard.');
 } else if (command === 'create') {
   const typeName = process.argv[3];
   if (!typeName) {
@@ -98,8 +77,9 @@ fields:
   console.log(`Fields CMS v0.1.0
 
 Usage:
-  fields dev      Start the editor
-  fields init     Initialize a new project
-  fields create   Create a new content type
+  fields dev          Start the editor
+  fields init         Initialize a new project
+  fields create       Create a new content type
+  fields clean-slate  Delete all content & media, start fresh
 `);
 }

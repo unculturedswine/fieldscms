@@ -16,6 +16,10 @@ export const api = {
   // Schemas
   getSchemas: () => request('/schemas'),
   getSchema: (type) => request(`/schemas/${type}`),
+  setupSchemas: (types) => request('/schemas/setup', {
+    method: 'POST',
+    body: JSON.stringify({ types }),
+  }),
 
   // Entries
   getEntries: (type) => request(`/entries/${type}`),

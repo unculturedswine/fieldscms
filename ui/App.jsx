@@ -4,9 +4,11 @@ import { api } from './lib/api.js';
 import Sidebar from './components/Sidebar.jsx';
 import EntryList from './components/EntryList.jsx';
 import EntryEditor from './components/EntryEditor.jsx';
+import SetupWizard from './components/SetupWizard.jsx';
 
 export default function App() {
   const [schemas, setSchemas] = useState([]);
+  const [schemasLoaded, setSchemasLoaded] = useState(false);
   const [activeType, setActiveType] = useState(null);
   const [activeSlug, setActiveSlug] = useState(null);
   const [entries, setEntries] = useState([]);
@@ -16,6 +18,7 @@ export default function App() {
     try {
       const data = await api.getSchemas();
       setSchemas(data);
+      setSchemasLoaded(true);
       if (data.length > 0 && !activeType) {
         setActiveType(data[0].slug);
       }
@@ -127,6 +130,15 @@ export default function App() {
   };
 
   const activeSchema = schemas.find(s => s.slug === activeType);
+
+  if (schemasLoaded && schemas.length === 0) {
+    return (
+      <>
+        <Toaster position="bottom-right" />
+        <SetupWizard onComplete={loadSchemas} />
+      </>
+    );
+  }
 
   return (
     <div className="flex h-screen overflow-hidden">
