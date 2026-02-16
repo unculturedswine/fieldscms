@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { api } from '../lib/api.js';
+import EmojiPicker from './EmojiPicker.jsx';
 
 const PRESETS = [
   { key: 'pages', name: 'Pages', icon: '📄', description: 'Static pages like About, Contact, Home' },
@@ -13,8 +14,8 @@ const PRESETS = [
 ];
 
 export default function SetupWizard({ onComplete }) {
-  const [selected, setSelected] = useState(new Set());
-  const [customTypes, setCustomTypes] = useState(['']);
+  const [selected, setSelected] = useState(new Set(['pages', 'posts']));
+  const [customTypes, setCustomTypes] = useState([{ name: '', icon: '📋' }]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -27,12 +28,14 @@ export default function SetupWizard({ onComplete }) {
     });
   };
 
-  const updateCustomType = (index, value) => {
-    setCustomTypes(prev => prev.map((v, i) => i === index ? value : v));
+  const updateCustomType = (index, field, value) => {
+    setCustomTypes(prev => prev.map((item, i) =>
+      i === index ? { ...item, [field]: value } : item
+    ));
   };
 
   const addCustomRow = () => {
-    setCustomTypes(prev => [...prev, '']);
+    setCustomTypes(prev => [...prev, { name: '', icon: '📋' }]);
   };
 
   const removeCustomRow = (index) => {
@@ -40,8 +43,11 @@ export default function SetupWizard({ onComplete }) {
   };
 
   const handleSubmit = async () => {
-    const customs = customTypes.map(t => t.trim()).filter(Boolean);
-    const types = [...selected, ...customs];
+    const customs = customTypes.filter(t => t.name.trim());
+    const types = [
+      ...selected,
+      ...customs.map(t => ({ name: t.name.trim(), icon: t.icon })),
+    ];
 
     if (types.length === 0) {
       setError('Select at least one content type or add a custom one.');
@@ -59,7 +65,7 @@ export default function SetupWizard({ onComplete }) {
     }
   };
 
-  const hasSelection = selected.size > 0 || customTypes.some(t => t.trim());
+  const hasSelection = selected.size > 0 || customTypes.some(t => t.name.trim());
 
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center p-6">
@@ -96,12 +102,16 @@ export default function SetupWizard({ onComplete }) {
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
           <h2 className="text-sm font-medium text-gray-700 uppercase tracking-wider mb-4">Custom Types</h2>
           <div className="space-y-2">
-            {customTypes.map((value, i) => (
-              <div key={i} className="flex gap-2">
+            {customTypes.map((item, i) => (
+              <div key={i} className="flex gap-2 items-center">
+                <EmojiPicker
+                  value={item.icon}
+                  onChange={(emoji) => updateCustomType(i, 'icon', emoji)}
+                />
                 <input
                   type="text"
-                  value={value}
-                  onChange={(e) => updateCustomType(i, e.target.value)}
+                  value={item.name}
+                  onChange={(e) => updateCustomType(i, 'name', e.target.value)}
                   placeholder="e.g. Recipes"
                   className="flex-1 px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 />

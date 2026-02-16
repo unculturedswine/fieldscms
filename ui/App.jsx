@@ -5,6 +5,7 @@ import Sidebar from './components/Sidebar.jsx';
 import EntryList from './components/EntryList.jsx';
 import EntryEditor from './components/EntryEditor.jsx';
 import SetupWizard from './components/SetupWizard.jsx';
+import AddTypeModal from './components/AddTypeModal.jsx';
 
 export default function App() {
   const [schemas, setSchemas] = useState([]);
@@ -13,6 +14,7 @@ export default function App() {
   const [activeSlug, setActiveSlug] = useState(null);
   const [entries, setEntries] = useState([]);
   const [entryCounts, setEntryCounts] = useState({});
+  const [showAddType, setShowAddType] = useState(false);
 
   const loadSchemas = useCallback(async () => {
     try {
@@ -109,7 +111,6 @@ export default function App() {
   const handleSaveEntry = async (data) => {
     try {
       const result = await api.updateEntry(activeType, activeSlug, data);
-      // If slug changed, update activeSlug
       if (result.slug !== activeSlug) {
         setActiveSlug(result.slug);
       }
@@ -148,6 +149,7 @@ export default function App() {
         activeType={activeType}
         entryCounts={entryCounts}
         onSelectType={handleSelectType}
+        onAddType={() => setShowAddType(true)}
       />
       <div className="flex flex-1 overflow-hidden">
         {activeType && (
@@ -183,6 +185,13 @@ export default function App() {
           )}
         </div>
       </div>
+      {showAddType && (
+        <AddTypeModal
+          existingSlugs={schemas.map(s => s.slug)}
+          onClose={() => setShowAddType(false)}
+          onTypesAdded={loadSchemas}
+        />
+      )}
     </div>
   );
 }

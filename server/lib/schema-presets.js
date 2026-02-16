@@ -2,7 +2,7 @@ export const presets = {
   pages: {
     name: 'Pages',
     slug: 'pages',
-    icon: 'file',
+    icon: '📄',
     fields: [
       { name: 'title', type: 'text', label: 'Page Title', required: true },
       { name: 'slug', type: 'slug', from: 'title' },
@@ -18,7 +18,7 @@ export const presets = {
   posts: {
     name: 'Posts',
     slug: 'posts',
-    icon: 'pencil',
+    icon: '✏️',
     sortable: true,
     fields: [
       { name: 'title', type: 'text', label: 'Post Title', required: true },
@@ -37,7 +37,7 @@ export const presets = {
   products: {
     name: 'Products',
     slug: 'products',
-    icon: 'tag',
+    icon: '🏷️',
     fields: [
       { name: 'title', type: 'text', label: 'Product Name', required: true },
       { name: 'slug', type: 'slug', from: 'title' },
@@ -52,7 +52,7 @@ export const presets = {
   legal: {
     name: 'Legal',
     slug: 'legal',
-    icon: 'file',
+    icon: '📋',
     fields: [
       { name: 'title', type: 'text', label: 'Document Title', required: true },
       { name: 'slug', type: 'slug', from: 'title' },
@@ -64,7 +64,7 @@ export const presets = {
   testimonials: {
     name: 'Testimonials',
     slug: 'testimonials',
-    icon: 'star',
+    icon: '⭐',
     fields: [
       { name: 'author_name', type: 'text', label: 'Author Name', required: true },
       { name: 'slug', type: 'slug', from: 'author_name' },
@@ -79,7 +79,7 @@ export const presets = {
   events: {
     name: 'Events',
     slug: 'events',
-    icon: 'star',
+    icon: '📅',
     fields: [
       { name: 'title', type: 'text', label: 'Event Title', required: true },
       { name: 'slug', type: 'slug', from: 'title' },
@@ -94,7 +94,7 @@ export const presets = {
   locations: {
     name: 'Locations',
     slug: 'locations',
-    icon: 'folder',
+    icon: '📍',
     fields: [
       { name: 'title', type: 'text', label: 'Location Name', required: true },
       { name: 'slug', type: 'slug', from: 'title' },
@@ -109,7 +109,7 @@ export const presets = {
   team: {
     name: 'Team Members',
     slug: 'team',
-    icon: 'star',
+    icon: '👥',
     fields: [
       { name: 'name', type: 'text', label: 'Full Name', required: true },
       { name: 'slug', type: 'slug', from: 'name' },
@@ -121,12 +121,12 @@ export const presets = {
   },
 };
 
-export function getCustomSchema(name) {
+export function getCustomSchema(name, icon = '📋') {
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
   return {
     name,
     slug,
-    icon: 'file',
+    icon,
     fields: [
       { name: 'title', type: 'text', label: 'Title', required: true },
       { name: 'slug', type: 'slug', from: 'title' },

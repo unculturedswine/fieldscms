@@ -30,7 +30,10 @@ export default function schemasRouter(config) {
     const created = [];
 
     for (const type of types) {
-      const schema = presets[type] || getCustomSchema(type);
+      const isCustomObj = typeof type === 'object' && type.name;
+      const schema = isCustomObj
+        ? getCustomSchema(type.name, type.icon)
+        : presets[type] || getCustomSchema(type);
       const slug = schema.slug;
       const dir = join(contentDir, slug);
 
