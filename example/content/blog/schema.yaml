@@ -1,0 +1,97 @@
+name: Blog Post
+slug: blog
+icon: pencil
+sortable: true
+fields:
+  - name: title
+    type: text
+    label: Post Title
+    required: true
+    placeholder: Enter your post title
+
+  - name: slug
+    type: slug
+    from: title
+
+  - name: publish_date
+    type: date
+    label: Publish Date
+    default: today
+
+  - name: featured_image
+    type: image
+    label: Featured Image
+
+  - name: excerpt
+    type: textarea
+    label: Excerpt
+    max: 200
+    placeholder: Brief summary for cards and SEO
+
+  - name: category
+    type: select
+    label: Category
+    options:
+      - Tech
+      - Design
+      - Business
+      - Personal
+
+  - name: tags
+    type: multiselect
+    label: Tags
+    options:
+      - JavaScript
+      - CSS
+      - Astro
+      - WordPress
+      - CMS
+      - Tutorial
+      - Opinion
+
+  - name: featured
+    type: toggle
+    label: Featured Post
+    default: false
+
+  - name: seo
+    type: group
+    label: SEO Settings
+    fields:
+      - name: meta_title
+        type: text
+        label: Meta Title
+        placeholder: Defaults to post title if empty
+      - name: meta_description
+        type: textarea
+        label: Meta Description
+        max: 160
+      - name: og_image
+        type: image
+        label: Social Share Image
+      - name: noindex
+        type: toggle
+        label: Hide from search engines
+        default: false
+
+  - name: content_blocks
+    type: repeater
+    label: Content Blocks
+    add_button_label: Add Block
+    fields:
+      - name: block_type
+        type: select
+        options:
+          - text
+          - image
+          - quote
+          - video
+      - name: heading
+        type: text
+        label: Block Heading
+      - name: body
+        type: richtext
+        label: Block Content
+      - name: image
+        type: image
+        label: Block Image

@@ -1,0 +1,99 @@
+name: Project
+slug: projects
+icon: folder
+sortable: true
+fields:
+  - name: title
+    type: text
+    label: Project Title
+    required: true
+
+  - name: slug
+    type: slug
+    from: title
+
+  - name: client
+    type: text
+    label: Client Name
+
+  - name: date_completed
+    type: date
+    label: Date Completed
+
+  - name: featured_image
+    type: image
+    label: Featured Image
+
+  - name: thumbnail
+    type: image
+    label: Thumbnail Image
+
+  - name: excerpt
+    type: textarea
+    label: Short Description
+    max: 150
+
+  - name: project_url
+    type: url
+    label: Live Site URL
+
+  - name: status
+    type: select
+    label: Status
+    options:
+      - Published
+      - Draft
+      - Archived
+
+  - name: services
+    type: multiselect
+    label: Services Provided
+    options:
+      - Web Design
+      - Web Development
+      - Branding
+      - SEO
+      - Content Strategy
+      - E-Commerce
+      - Consulting
+
+  - name: featured
+    type: toggle
+    label: Featured on Homepage
+    default: false
+
+  - name: gallery
+    type: gallery
+    label: Project Gallery
+
+  - name: testimonial
+    type: group
+    label: Client Testimonial
+    fields:
+      - name: quote
+        type: textarea
+        label: Testimonial Quote
+      - name: author
+        type: text
+        label: Author Name
+      - name: author_title
+        type: text
+        label: Author Title
+      - name: author_image
+        type: image
+        label: Author Photo
+
+  - name: seo
+    type: group
+    label: SEO Settings
+    fields:
+      - name: meta_title
+        type: text
+        label: Meta Title
+      - name: meta_description
+        type: textarea
+        label: Meta Description
+        max: 160
+      - name: og_image
+        type: image
+        label: Social Share Image

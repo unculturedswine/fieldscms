@@ -1,0 +1,4 @@
+content_dir: ./content
+media_dir: ./public/media
+media_public_path: /media
+port: 4444

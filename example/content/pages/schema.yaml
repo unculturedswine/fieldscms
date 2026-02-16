@@ -1,0 +1,95 @@
+name: Page
+slug: pages
+icon: file
+sortable: true
+fields:
+  - name: title
+    type: text
+    label: Page Title
+    required: true
+
+  - name: slug
+    type: slug
+    from: title
+
+  - name: template
+    type: select
+    label: Page Template
+    options:
+      - default
+      - full-width
+      - landing
+      - contact
+
+  - name: hero_image
+    type: image
+    label: Hero Background Image
+
+  - name: hero_heading
+    type: text
+    label: Hero Heading
+
+  - name: hero_subheading
+    type: textarea
+    label: Hero Subheading
+
+  - name: show_in_nav
+    type: toggle
+    label: Show in Navigation
+    default: true
+
+  - name: nav_order
+    type: number
+    label: Navigation Order
+    min: 0
+    step: 1
+
+  - name: content_blocks
+    type: repeater
+    label: Content Blocks
+    add_button_label: Add Section
+    fields:
+      - name: layout
+        type: select
+        label: Section Layout
+        options:
+          - text-only
+          - text-image
+          - image-text
+          - full-width-image
+          - two-column
+          - cta
+      - name: heading
+        type: text
+        label: Section Heading
+      - name: body
+        type: richtext
+        label: Section Content
+      - name: image
+        type: image
+        label: Section Image
+      - name: button_text
+        type: text
+        label: Button Text
+      - name: button_url
+        type: url
+        label: Button URL
+
+  - name: seo
+    type: group
+    label: SEO Settings
+    fields:
+      - name: meta_title
+        type: text
+        label: Meta Title
+      - name: meta_description
+        type: textarea
+        label: Meta Description
+        max: 160
+      - name: og_image
+        type: image
+        label: Social Share Image
+      - name: noindex
+        type: toggle
+        label: Hide from search engines
+        default: false
